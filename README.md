@@ -53,6 +53,33 @@ You can pass the following options during the registration:
 | Option | Default | Description |
 |--------|---------|-------------|
 |`name`  | `userAgent` | Change the `request` property name where the plugin will store the parsed user-agent information. |
+|`hook`  | `onRequest` | Choose when to parse the header. Use `onRequest`, `preValidation` or `preHandler` to access the result in a route handler. |
+
+### TypeScript
+
+The plugin declares `request.userAgent` as optional because Fastify's declaration
+merging applies even in scopes where the plugin is missing or uses a different
+name. The decorated property starts as `null` until the selected hook runs.
+
+For a custom string or symbol, use the same key for registration and the
+[Fastify request declaration](https://fastify.dev/docs/latest/Reference/TypeScript/#plugins).
+
+```ts
+import Fastify from 'fastify'
+import fastifyUserAgent, { type UserAgent } from 'fastify-user-agent'
+
+const name = 'browser'
+
+declare module 'fastify' {
+  interface FastifyRequest {
+    [name]?: UserAgent | null
+  }
+}
+
+const app = Fastify()
+app.register(fastifyUserAgent, { name })
+app.get('/', async request => request[name]?.family)
+```
 
 
 ## License
