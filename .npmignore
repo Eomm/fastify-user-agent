@@ -108,6 +108,7 @@ package-lock.json
 # Wallaby.js configuration
 wallaby.conf.js
 test/*
+types/usage.ts
 .github/*
 .eslintrc
 .tap

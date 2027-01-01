@@ -3,10 +3,12 @@
   "version": "2.0.2",
   "description": "User-agent information plugin for Fastify",
   "main": "index.js",
+  "types": "types/index.d.ts",
   "scripts": {
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "test": "c8 --100 node --test"
+    "test": "c8 --100 node --test && npm run test:types",
+    "test:types": "tsc --noEmit --strict --module nodenext --target es2022 --types node types/usage.ts"
   },
   "repository": {
     "type": "git",
@@ -26,13 +28,16 @@
   },
   "homepage": "https://github.com/Eomm/fastify-user-agent#readme",
   "dependencies": {
+    "@types/useragent": "^2.3.4",
     "fastify-plugin": "^6.0.0",
     "useragent": "^2.3.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "c8": "^12.0.0",
     "eslint": "^10.12.0",
     "fastify": "^5.0.0",
-    "neostandard": "^0.14.0"
+    "neostandard": "^0.14.0",
+    "typescript": "^7.1.2"
   }
 }
